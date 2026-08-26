@@ -182,7 +182,7 @@ func dumpMakeVars(ctx Context, config Config, goals, vars []string, tmpDir strin
 var BannerVars = []string{
 	"PLATFORM_VERSION_CODENAME",
 	"PLATFORM_VERSION",
-	"UWU_VERSION",
+	"UOTAN_VERSION",
 	"PRODUCT_SOURCE_ROOT_DIRS",
 	"TARGET_PRODUCT",
 	"TARGET_RELEASE",
@@ -260,7 +260,7 @@ func newBannerStyle(color, trueColor bool) bannerStyle {
 }
 
 func bannerBrand(style bannerStyle) string {
-	const brand = "uwuAOSP"
+	const brand = "UotanOS"
 	if len(style.brand) == len(brand) {
 		var b strings.Builder
 		for i, char := range brand {
@@ -328,7 +328,7 @@ func renderBanner(makeVars map[string]string, state bannerState, color, trueColo
 		androidVersion += " (" + codename + ")"
 	}
 	writeBannerSection(b, style, "Platform", []bannerField{
-		{"uwuAOSP", makeVars["UWU_VERSION"]},
+		{"UotanOS", makeVars["UOTAN_VERSION"]},
 		{"Android", androidVersion},
 		{"Build ID", makeVars["BUILD_ID"]},
 	})
@@ -380,7 +380,7 @@ func Banner(config Config, make_vars map[string]string) string {
 			make_vars["TARGET_RELEASE"] = release
 		}
 	}
-	colorSetting, _ := config.environ.Get("UWU_COLOR_OUTPUT")
+	colorSetting, _ := config.environ.Get("UOTAN_COLOR_OUTPUT")
 	_, noColor := config.environ.Get("NO_COLOR")
 	color := colorSetting == "always" && !noColor
 	colorTerm, _ := config.environ.Get("COLORTERM")

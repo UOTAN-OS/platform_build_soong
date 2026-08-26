@@ -16,7 +16,7 @@
 
 # Common script utilities
 source $(cd $(dirname $BASH_SOURCE) &> /dev/null && pwd)/../../make/shell_utils.sh
-source $ANDROID_BUILD_TOP/vendor/uwu/build/soong/bin/hmm
+source $ANDROID_BUILD_TOP/vendor/uotan/build/soong/bin/hmm
 
 cat <<EOF
 
@@ -69,7 +69,7 @@ Invoke ". build/envsetup.sh" from your shell to add the following functions to y
 
 EOF
 
-    __print_uwu_functions_help
+    __print_uotan_functions_help
 
 cat <<EOF
 
@@ -82,7 +82,7 @@ EOF
     T=$(gettop)
     A=""
     for i in $(sed -n "/^[[:blank:]]*function /s/function \([[:alnum:]_-]*\).*/\1/p" \
-        "$T/build/envsetup.sh" "$T/vendor/uwu/build/envsetup.sh" | sort -u); do
+        "$T/build/envsetup.sh" "$T/vendor/uotan/build/envsetup.sh" | sort -u); do
       A="$A $i"
     done
     echo "$A"

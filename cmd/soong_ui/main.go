@@ -1,5 +1,6 @@
 // Copyright 2017 Google Inc. All rights reserved.
 // Copyright (C) 2026 The uwuAOSP Project
+// Copyright (C) 2026 The UotanOS Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -164,12 +165,12 @@ func deleteStaleMetrics(metricsFilePathSlice []string) error {
 // execution is specified. The args are specific to the command.
 func main() {
 	shared.ReexecWithDelveMaybe(os.Getenv("SOONG_UI_DELVE"), shared.ResolveDelveBinary())
-	if _, configured := os.LookupEnv("UWU_COLOR_OUTPUT"); !configured {
+	if _, configured := os.LookupEnv("UOTAN_COLOR_OUTPUT"); !configured {
 		colorOutput := "never"
 		if _, noColor := os.LookupEnv("NO_COLOR"); !noColor && terminal.IsSmartTerminal(os.Stdout) {
 			colorOutput = "always"
 		}
-		os.Setenv("UWU_COLOR_OUTPUT", colorOutput)
+		os.Setenv("UOTAN_COLOR_OUTPUT", colorOutput)
 	}
 
 	buildStarted := time.Now()

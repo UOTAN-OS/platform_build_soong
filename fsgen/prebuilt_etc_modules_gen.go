@@ -528,7 +528,7 @@ func getPrebuiltKernelPath(ctx android.LoadHookContext) string {
 }
 
 func soongKernelModule(ctx android.LoadHookContext) string {
-	module := ctx.Config().VendorConfig("uwuVarsPlugin").String("SOONG_KERNEL_MODULE")
+	module := ctx.Config().VendorConfig("uotanVarsPlugin").String("SOONG_KERNEL_MODULE")
 	if strings.HasPrefix(module, "//") {
 		if separator := strings.LastIndexByte(module, ':'); separator >= 0 {
 			return module[separator:]

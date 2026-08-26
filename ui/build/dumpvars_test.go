@@ -1,4 +1,5 @@
 // Copyright 2026 The uwuAOSP Project
+// Copyright (C) 2026 The UotanOS Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,7 +22,7 @@ import (
 
 func TestRenderBannerPlainText(t *testing.T) {
 	got := renderBanner(map[string]string{
-		"TARGET_PRODUCT":            "uwu_fajita",
+		"TARGET_PRODUCT":            "uotan_fajita",
 		"TARGET_RELEASE":            "cp2a",
 		"TARGET_BUILD_VARIANT":      "userdebug",
 		"TARGET_DEVICE":             "fajita",
@@ -29,7 +30,7 @@ func TestRenderBannerPlainText(t *testing.T) {
 		"TARGET_ARCH_VARIANT":       "armv8-2a",
 		"TARGET_2ND_ARCH":           "arm",
 		"TARGET_2ND_ARCH_VARIANT":   "armv8-a",
-		"UWU_VERSION":               "17.0",
+		"UOTAN_VERSION":             "17.0",
 		"PLATFORM_VERSION":          "17",
 		"PLATFORM_VERSION_CODENAME": "REL",
 		"BUILD_ID":                  "BP2A.250605.031.A3",
@@ -40,12 +41,12 @@ func TestRenderBannerPlainText(t *testing.T) {
 	}, false, false)
 
 	want := []string{
-		"  uwuAOSP",
+		"  UotanOS",
 		"Target\n------",
-		"Product           uwu_fajita",
+		"Product           uotan_fajita",
 		"Architecture      arm64 (armv8-2a) / arm (armv8-a)",
 		"Platform\n--------",
-		"uwuAOSP           17.0",
+		"UotanOS           17.0",
 		"Build\n-----",
 		"Incremental       true",
 		"Host\n----",
@@ -67,14 +68,14 @@ func TestRenderBannerPlainText(t *testing.T) {
 
 func TestRenderBannerTrueColor(t *testing.T) {
 	got := renderBanner(map[string]string{
-		"TARGET_PRODUCT": "uwu_fajita",
+		"TARGET_PRODUCT": "uotan_fajita",
 	}, bannerState{}, true, true)
 
 	if !strings.Contains(got, "\033[38;2;141;227;253m") {
-		t.Fatalf("true color banner does not contain the uwuAOSP brand gradient: %q", got)
+		t.Fatalf("true color banner does not contain the UotanOS brand gradient: %q", got)
 	}
 	plain := got
-	for _, char := range "uwuAOSP" {
+	for _, char := range "UotanOS" {
 		if !strings.Contains(plain, string(char)) {
 			t.Fatalf("true color banner is missing brand character %q: %q", char, got)
 		}

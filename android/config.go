@@ -1525,7 +1525,7 @@ func (c *config) BuildKeys() string {
 	if defaultCert == "" || defaultCert == filepath.Join(testKeyDir, "testkey") {
 		return "test-keys"
 	}
-	if strings.HasPrefix(defaultCert, "vendor/uwu-priv/") {
+	if strings.HasPrefix(defaultCert, "vendor/uotan-priv/") {
 		return "release-keys"
 	}
 	return "dev-keys"

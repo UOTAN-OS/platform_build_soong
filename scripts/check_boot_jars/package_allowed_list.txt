@@ -244,6 +244,9 @@ org\.ifaa\.android\.manager.*
 # Lineage
 vendor.lineage.*
 
-# uwuAOSP
+# UotanOS
+org.uotanos.*
+
+# uwuAOSP package compatibility
 org.uwuaosp.*
 org.uwuniverse.uwuaosp.*
